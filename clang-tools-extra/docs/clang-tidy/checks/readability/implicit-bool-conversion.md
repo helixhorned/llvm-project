@@ -125,14 +125,17 @@ are deliberately ignored, as it is not clear how to deal with such cases.
 (readability-implicit-bool-conversion-allow-integer-conditions)=
 
 ```{option} AllowIntegerConditions
-When `true`, the check will allow conditional integer conversions.
+When `true`, the check will allow implicit conversions from integer types that
+appear in the condition of `if`, `for`, `while` and `do` statements, and of the
+conditional operator `?:`, directly or as operands of the logical operators.
 Default is `false`.
 ```
 
 (readability-implicit-bool-conversion-allow-pointer-conditions)=
 
 ```{option} AllowPointerConditions
-When `true`, the check will allow conditional pointer conversions.
+When `true`, the check will allow implicit conversions from pointer and
+pointer-to-member types in the same contexts as `AllowIntegerConditions`.
 Default is `false`.
 ```
 

@@ -530,6 +530,12 @@ infrastructure are described first, followed by tool-specific sections.
   - Added the {option}`AllowTrailingUnderscore`, which permits a
     single trailing underscore on any identifier.
 
+- Improved {doc}`readability-implicit-bool-conversion
+  <clang-tidy/checks/readability/implicit-bool-conversion>` check:
+  {option}`AllowIntegerConditions` and {option}`AllowPointerConditions` no
+  longer suppress conversions outside of the condition itself, such as in
+  unbraced bodies, `for` init-statements and increments, or branches of `?:`.
+
 - Improved {doc}`readability-named-parameter
   <clang-tidy/checks/readability/named-parameter>` check by ignoring
   standard tag types (e.g. `std::in_place_t`, `std::allocator_arg_t`,

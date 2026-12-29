@@ -13,6 +13,7 @@
 #include "clang/ASTMatchers/ASTMatchers.h"
 #include "clang/Lex/Lexer.h"
 #include "clang/Tooling/FixIt.h"
+#include <optional>
 #include <queue>
 
 using namespace clang::ast_matchers;
@@ -220,6 +221,27 @@ getEquivalentForBoolLiteral(const CXXBoolLiteralExpr *BoolLiteral,
   return BoolLiteral->getValue() ? "1" : "0";
 }
 
+static std::optional<const Expr *> getAllowingCondition(const Stmt *S) {
+  if (const auto *If = dyn_cast<IfStmt>(S)) {
+    const Expr *Cond = If->getCond();
+    // NOTE: 'if consteval' has no condition. However, it also syntactically
+    //  requires braces. Hence, taking into account our call site:
+    assert(Cond && "Unexpected missing condition for IfStmt");
+    return Cond;
+  }
+  if (const auto *For = dyn_cast<ForStmt>(S)) {
+    // NOTE: this one can be null!
+    return For->getCond();
+  }
+  if (const auto *While = dyn_cast<WhileStmt>(S))
+    return While->getCond();
+  if (const auto *Do = dyn_cast<DoStmt>(S))
+    return Do->getCond();
+  if (const auto *CondOp = dyn_cast<AbstractConditionalOperator>(S))
+    return CondOp->getCond();
+  return std::nullopt;
+}
+
 static bool isCastAllowedInCondition(const ImplicitCastExpr *Cast,
                                      ASTContext &Context) {
   std::queue<const Stmt *> Q;
@@ -228,13 +250,18 @@ static bool isCastAllowedInCondition(const ImplicitCastExpr *Cast,
   const TraversalKindScope RAII(Context, TK_AsIs);
 
   while (!Q.empty()) {
-    for (const auto &N : Context.getParents(*Q.front())) {
+    const Stmt *Child = Q.front();
+    for (const auto &N : Context.getParents(*Child)) {
       const Stmt *S = N.get<Stmt>();
       if (!S)
         return false;
-      if (isa<IfStmt>(S) || isa<ForStmt>(S) || isa<WhileStmt>(S) ||
-          isa<DoStmt>(S) || isa<AbstractConditionalOperator>(S))
-        return true;
+      if (const auto CondOpt = getAllowingCondition(S)) {
+        // We arrived at a maybe-allowed context ('if', 'for', ..., '?:').
+        // Now, the final decision: allow *only if* we arrived there via the
+        // "condition" part.
+        const bool Res = (*CondOpt == Child);
+        return Res;
+      }
       if (isa<ParenExpr>(S) || isa<ImplicitCastExpr>(S) ||
           isa<ExprWithCleanups>(S) || isUnaryLogicalNotOperator(S) ||
           (isa<BinaryOperator>(S) && cast<BinaryOperator>(S)->isLogicalOp())) {

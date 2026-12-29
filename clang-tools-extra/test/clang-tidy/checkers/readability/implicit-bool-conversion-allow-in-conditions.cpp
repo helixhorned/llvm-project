@@ -123,8 +123,6 @@ void implicitConversionIntOrPtrToBoolInOtherPartsOfConditionalsIsNotIgnored() {
   Struct s = {};
   bool b = false;
 
-  // FIXME: these should be warned regardless of the 'Allow*Conditions' options.
-
   {
     int i = 0;
 
@@ -135,37 +133,37 @@ void implicitConversionIntOrPtrToBoolInOtherPartsOfConditionalsIsNotIgnored() {
     // CHECK-MESSAGES: :[[@LINE-1]]:23: warning: implicit conversion 'bool' -> 'int'
     // CHECK-MESSAGES-PTR: :[[@LINE-2]]:23: warning: implicit conversion 'int' -> 'bool'
     // CHECK-MESSAGES: :[[@LINE-3]]:28: warning: implicit conversion 'bool' -> 'int'
-    // CHECK-MESSAGES-PTR: :[[@LINE-4]]:29: warning: implicit conversion 'int' -> 'bool'
+    // CHECK-MESSAGES: :[[@LINE-4]]:29: warning: implicit conversion 'int' -> 'bool'
 
     static_cast<void>(b ? !i : false);
-    // CHECK-MESSAGES-PTR: :[[@LINE-1]]:28: warning: implicit conversion 'int' -> 'bool'
+    // CHECK-MESSAGES: :[[@LINE-1]]:28: warning: implicit conversion 'int' -> 'bool'
 
     static_cast<void>(b ? true : !i);
-    // CHECK-MESSAGES-PTR: :[[@LINE-1]]:35: warning: implicit conversion 'int' -> 'bool'
+    // CHECK-MESSAGES: :[[@LINE-1]]:35: warning: implicit conversion 'int' -> 'bool'
 
     if (b) i && s.member;
-    // CHECK-MESSAGES-PTR: :[[@LINE-1]]:12: warning: implicit conversion 'int' -> 'bool'
-    // CHECK-MESSAGES-PTR: :[[@LINE-2]]:17: warning: implicit conversion 'int' -> 'bool'
+    // CHECK-MESSAGES: :[[@LINE-1]]:12: warning: implicit conversion 'int' -> 'bool'
+    // CHECK-MESSAGES: :[[@LINE-2]]:17: warning: implicit conversion 'int' -> 'bool'
 
     if (b) {} else i && s.member;
-    // CHECK-MESSAGES-PTR: :[[@LINE-1]]:20: warning: implicit conversion 'int' -> 'bool'
-    // CHECK-MESSAGES-PTR: :[[@LINE-2]]:25: warning: implicit conversion 'int' -> 'bool'
+    // CHECK-MESSAGES: :[[@LINE-1]]:20: warning: implicit conversion 'int' -> 'bool'
+    // CHECK-MESSAGES: :[[@LINE-2]]:25: warning: implicit conversion 'int' -> 'bool'
 
     for (i || s.member ;;) {}
-    // CHECK-MESSAGES-PTR: :[[@LINE-1]]:10: warning: implicit conversion 'int' -> 'bool'
-    // CHECK-MESSAGES-PTR: :[[@LINE-2]]:15: warning: implicit conversion 'int' -> 'bool'
+    // CHECK-MESSAGES: :[[@LINE-1]]:10: warning: implicit conversion 'int' -> 'bool'
+    // CHECK-MESSAGES: :[[@LINE-2]]:15: warning: implicit conversion 'int' -> 'bool'
 
     for (;; i || s.member) {}
-    // CHECK-MESSAGES-PTR: :[[@LINE-1]]:13: warning: implicit conversion 'int' -> 'bool'
-    // CHECK-MESSAGES-PTR: :[[@LINE-2]]:18: warning: implicit conversion 'int' -> 'bool'
+    // CHECK-MESSAGES: :[[@LINE-1]]:13: warning: implicit conversion 'int' -> 'bool'
+    // CHECK-MESSAGES: :[[@LINE-2]]:18: warning: implicit conversion 'int' -> 'bool'
 
     while (true) i && s.member;
-    // CHECK-MESSAGES-PTR: :[[@LINE-1]]:18: warning: implicit conversion 'int' -> 'bool'
-    // CHECK-MESSAGES-PTR: :[[@LINE-2]]:23: warning: implicit conversion 'int' -> 'bool'
+    // CHECK-MESSAGES: :[[@LINE-1]]:18: warning: implicit conversion 'int' -> 'bool'
+    // CHECK-MESSAGES: :[[@LINE-2]]:23: warning: implicit conversion 'int' -> 'bool'
 
     do i || s.member; while (true);
-    // CHECK-MESSAGES-PTR: :[[@LINE-1]]:8: warning: implicit conversion 'int' -> 'bool'
-    // CHECK-MESSAGES-PTR: :[[@LINE-2]]:13: warning: implicit conversion 'int' -> 'bool'
+    // CHECK-MESSAGES: :[[@LINE-1]]:8: warning: implicit conversion 'int' -> 'bool'
+    // CHECK-MESSAGES: :[[@LINE-2]]:13: warning: implicit conversion 'int' -> 'bool'
   }
 
   {
@@ -176,37 +174,37 @@ void implicitConversionIntOrPtrToBoolInOtherPartsOfConditionalsIsNotIgnored() {
     // CHECK-MESSAGES: :[[@LINE-1]]:23: warning: implicit conversion 'bool' -> 'int'
     // CHECK-MESSAGES-PTR: :[[@LINE-2]]:23: warning: implicit conversion 'int' -> 'bool'
     // CHECK-MESSAGES: :[[@LINE-3]]:28: warning: implicit conversion 'bool' -> 'int'
-    // CHECK-MESSAGES-INT: :[[@LINE-4]]:29: warning: implicit conversion 'Struct *' -> 'bool'
+    // CHECK-MESSAGES: :[[@LINE-4]]:29: warning: implicit conversion 'Struct *' -> 'bool'
 
     static_cast<void>(b ? !ps1 : false);
-    // CHECK-MESSAGES-INT: :[[@LINE-1]]:28: warning: implicit conversion 'Struct *' -> 'bool'
+    // CHECK-MESSAGES: :[[@LINE-1]]:28: warning: implicit conversion 'Struct *' -> 'bool'
 
     static_cast<void>(b ? true : !ps2);
-    // CHECK-MESSAGES-INT: :[[@LINE-1]]:35: warning: implicit conversion 'Struct *' -> 'bool'
+    // CHECK-MESSAGES: :[[@LINE-1]]:35: warning: implicit conversion 'Struct *' -> 'bool'
 
     if (b) ps1 && ps2;
-    // CHECK-MESSAGES-INT: :[[@LINE-1]]:12: warning: implicit conversion 'Struct *' -> 'bool'
-    // CHECK-MESSAGES-INT: :[[@LINE-2]]:19: warning: implicit conversion 'Struct *' -> 'bool'
+    // CHECK-MESSAGES: :[[@LINE-1]]:12: warning: implicit conversion 'Struct *' -> 'bool'
+    // CHECK-MESSAGES: :[[@LINE-2]]:19: warning: implicit conversion 'Struct *' -> 'bool'
 
     if (b) {} else ps1 && ps2;
-    // CHECK-MESSAGES-INT: :[[@LINE-1]]:20: warning: implicit conversion 'Struct *' -> 'bool'
-    // CHECK-MESSAGES-INT: :[[@LINE-2]]:27: warning: implicit conversion 'Struct *' -> 'bool'
+    // CHECK-MESSAGES: :[[@LINE-1]]:20: warning: implicit conversion 'Struct *' -> 'bool'
+    // CHECK-MESSAGES: :[[@LINE-2]]:27: warning: implicit conversion 'Struct *' -> 'bool'
 
     for (ps1 || ps2 ;;) {}
-    // CHECK-MESSAGES-INT: :[[@LINE-1]]:10: warning: implicit conversion 'Struct *' -> 'bool'
-    // CHECK-MESSAGES-INT: :[[@LINE-2]]:17: warning: implicit conversion 'Struct *' -> 'bool'
+    // CHECK-MESSAGES: :[[@LINE-1]]:10: warning: implicit conversion 'Struct *' -> 'bool'
+    // CHECK-MESSAGES: :[[@LINE-2]]:17: warning: implicit conversion 'Struct *' -> 'bool'
 
     for (;; ps1 || ps2) {}
-    // CHECK-MESSAGES-INT: :[[@LINE-1]]:13: warning: implicit conversion 'Struct *' -> 'bool'
-    // CHECK-MESSAGES-INT: :[[@LINE-2]]:20: warning: implicit conversion 'Struct *' -> 'bool'
+    // CHECK-MESSAGES: :[[@LINE-1]]:13: warning: implicit conversion 'Struct *' -> 'bool'
+    // CHECK-MESSAGES: :[[@LINE-2]]:20: warning: implicit conversion 'Struct *' -> 'bool'
 
     while (true) ps1 && ps2;
-    // CHECK-MESSAGES-INT: :[[@LINE-1]]:18: warning: implicit conversion 'Struct *' -> 'bool'
-    // CHECK-MESSAGES-INT: :[[@LINE-2]]:25: warning: implicit conversion 'Struct *' -> 'bool'
+    // CHECK-MESSAGES: :[[@LINE-1]]:18: warning: implicit conversion 'Struct *' -> 'bool'
+    // CHECK-MESSAGES: :[[@LINE-2]]:25: warning: implicit conversion 'Struct *' -> 'bool'
 
     do ps1 || ps2; while (true);
-    // CHECK-MESSAGES-INT: :[[@LINE-1]]:8: warning: implicit conversion 'Struct *' -> 'bool'
-    // CHECK-MESSAGES-INT: :[[@LINE-2]]:15: warning: implicit conversion 'Struct *' -> 'bool'
+    // CHECK-MESSAGES: :[[@LINE-1]]:8: warning: implicit conversion 'Struct *' -> 'bool'
+    // CHECK-MESSAGES: :[[@LINE-2]]:15: warning: implicit conversion 'Struct *' -> 'bool'
   }
 }
 
@@ -220,18 +218,16 @@ void implicitConversionIntOrPtrToBoolInConditionalsFurtherOutsideIsNotIgnored() 
 
   bool b = false, c = true;
 
-  // FIXME: these should be warned regardless of the 'Allow*Conditions' options.
-
   {
     int i = 0;
     if (b ? !i : c) {}
-    // CHECK-MESSAGES-PTR: :[[@LINE-1]]:14: warning: implicit conversion 'int' -> 'bool'
+    // CHECK-MESSAGES: :[[@LINE-1]]:14: warning: implicit conversion 'int' -> 'bool'
   }
 
   {
     Struct *ps = nullptr;
     if (b ? !ps : c) {}
-    // CHECK-MESSAGES-INT: :[[@LINE-1]]:14: warning: implicit conversion 'Struct *' -> 'bool'
+    // CHECK-MESSAGES: :[[@LINE-1]]:14: warning: implicit conversion 'Struct *' -> 'bool'
   }
 }
 
