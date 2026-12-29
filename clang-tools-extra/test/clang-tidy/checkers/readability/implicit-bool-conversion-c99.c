@@ -1,4 +1,11 @@
 // RUN: %check_clang_tidy -std=c17-or-earlier %s readability-implicit-bool-conversion %t
+//
+// Check the claim of the documentation for 'Allow*Conditions': "In C, this option has no effect".
+//
+// RUN: %check_clang_tidy -std=c17-or-earlier %s readability-implicit-bool-conversion %t -- \
+// RUN: -config='{CheckOptions: \
+// RUN:  {readability-implicit-bool-conversion.AllowIntegerConditions: true, \
+// RUN:   readability-implicit-bool-conversion.AllowPointerConditions: true}}'
 
 #define true 1
 #define false 0

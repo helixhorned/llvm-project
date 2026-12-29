@@ -1,8 +1,16 @@
 // RUN: %check_clang_tidy -std=c23-or-later %s readability-implicit-bool-conversion %t
+//
 // RUN: %check_clang_tidy -std=c23-or-later -check-suffix=UPPER-CASE %s readability-implicit-bool-conversion %t -- \
 // RUN:     -config='{CheckOptions: { \
 // RUN:         readability-implicit-bool-conversion.UseUpperCaseLiteralSuffix: true \
 // RUN:     }}'
+//
+// Check the claim of the documentation for 'Allow*Conditions': "In C, this option has no effect".
+//
+// RUN: %check_clang_tidy -std=c23-or-later %s readability-implicit-bool-conversion %t -- \
+// RUN: -config='{CheckOptions: \
+// RUN:  {readability-implicit-bool-conversion.AllowIntegerConditions: true, \
+// RUN:   readability-implicit-bool-conversion.AllowPointerConditions: true}}'
 
 #include <stddef.h>
 

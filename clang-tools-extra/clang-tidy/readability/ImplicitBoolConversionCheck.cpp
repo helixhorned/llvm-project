@@ -260,6 +260,17 @@ static bool isCastAllowedInCondition(const ImplicitCastExpr *Cast,
         // Now, the final decision: allow *only if* we arrived there via the
         // "condition" part.
         const bool Res = (*CondOpt == Child);
+        // The C++ Standards phrase the semantics of the "condition" part in
+        // question as "contextually converted to bool". The C Standards on the
+        // other hand as comparisons "unequal to 0". Accordingly, in C we can
+        // never return 'true' -- there simply are no (to-bool) "casts in
+        // conditions".
+        //
+        // Note: rank adjustments may lead to 'CK_IntegralCast' in the AST --
+        //  that is, integer promotions, and hence the claim above still holds.
+        //  (See our call sites -- we may be entered only with 'CK_*ToBoolean'.)
+        assert((!Res || !isC(Context)) &&
+               "Unexpected ToBoolean cast in a condition with C");
         return Res;
       }
       if (isa<ParenExpr>(S) || isa<ImplicitCastExpr>(S) ||

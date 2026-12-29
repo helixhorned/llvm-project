@@ -2,6 +2,14 @@
 // RUN:     -config='{CheckOptions: { \
 // RUN:         readability-implicit-bool-conversion.AllowLogicalOperatorConversion: true \
 // RUN:     }}'
+//
+// Check the claim of the documentation for 'Allow*Conditions': "In C, this option has no effect".
+//
+// RUN: %check_clang_tidy -std=c23-or-later %s readability-implicit-bool-conversion %t -- \
+// RUN: -config='{CheckOptions: \
+// RUN:  {readability-implicit-bool-conversion.AllowLogicalOperatorConversion: true, \
+// RUN:   readability-implicit-bool-conversion.AllowIntegerConditions: true, \
+// RUN:   readability-implicit-bool-conversion.AllowPointerConditions: true}}'
 
 void function_taking_bool(bool);
 bool returns_bool(void);

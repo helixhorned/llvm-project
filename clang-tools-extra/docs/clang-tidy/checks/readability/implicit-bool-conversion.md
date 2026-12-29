@@ -128,7 +128,7 @@ are deliberately ignored, as it is not clear how to deal with such cases.
 When `true`, the check will allow implicit conversions from integer types that
 appear in the condition of `if`, `for`, `while` and `do` statements, and of the
 conditional operator `?:`, directly or as operands of the logical operators.
-Default is `false`.
+In C, this option has no effect. Default is `false`.
 ```
 
 (readability-implicit-bool-conversion-allow-pointer-conditions)=
@@ -136,7 +136,7 @@ Default is `false`.
 ```{option} AllowPointerConditions
 When `true`, the check will allow implicit conversions from pointer and
 pointer-to-member types in the same contexts as `AllowIntegerConditions`.
-Default is `false`.
+In C, this option has no effect. Default is `false`.
 ```
 
 (readability-implicit-bool-conversion-allow-logical-operator-conversion)=
