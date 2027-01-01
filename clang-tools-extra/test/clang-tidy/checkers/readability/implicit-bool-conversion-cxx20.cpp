@@ -1,4 +1,8 @@
 // RUN: %check_clang_tidy -std=c++20-or-later %s readability-implicit-bool-conversion %t
+// RUN: %check_clang_tidy -std=c++20-or-later %s readability-implicit-bool-conversion %t \
+// RUN: -config='{CheckOptions: \
+// RUN:  {readability-implicit-bool-conversion.AllowIntegerConditions: true, \
+// RUN:   readability-implicit-bool-conversion.AllowPointerConditions: true}}'
 
 namespace std {
 struct strong_ordering {
@@ -28,4 +32,19 @@ namespace PR93409 {
   {
      return y1 == y2 || y1 < y2 || y1 > y2;
   }
+}
+
+constexpr int implicitConversionIntOrPtrToBoolInIfConstevalIsNotIgnored(int i, void *p) {
+  // There simply is no way to make the conversion a child of 'if consteval'
+  // such that it reaches it only via the allowed intermediates (ParenExpr,
+  // ExprWithCleanups, ...).
+  if consteval {
+    !i;
+    // CHECK-MESSAGES: :[[@LINE-1]]:6: warning: implicit conversion 'int' -> 'bool'
+  } else {
+    !p;
+    // CHECK-MESSAGES: :[[@LINE-1]]:6: warning: implicit conversion 'void *' -> 'bool'
+  }
+
+  return 0;
 }
